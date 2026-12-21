@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maya Chen — Product Designer &amp; Frontend Engineer</title>
+  <meta name="description" content="Portfolio of Maya Chen — product designer and frontend engineer crafting calm, useful digital products." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#1c2421",
+            mist: "#e7eeea",
+            fog: "#d4ddd7",
+            moss: "#2f5d4a",
+            lime: "#c8e86a",
+            sand: "#f4f7f4",
+          },
+          fontFamily: {
+            display: ['"Syne"', "system-ui", "sans-serif"],
+            sans: ['"Figtree"', "system-ui", "sans-serif"],
+          },
+          animation: {
+            "fade-up": "fadeUp 0.8s ease-out both",
+            "fade-in": "fadeIn 0.6s ease-out both",
+            "draw-line": "drawLine 1.2s ease-out both",
+          },
+          keyframes: {
+            fadeUp: {
+              "0%": { opacity: "0", transform: "translateY(1.25rem)" },
+              "100%": { opacity: "1", transform: "translateY(0)" },
+            },
+            fadeIn: {
+              "0%": { opacity: "0" },
+              "100%": { opacity: "1" },
+            },
+            drawLine: {
+              "0%": { transform: "scaleY(0)" },
+              "100%": { transform: "scaleY(1)" },
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 10% -10%, rgba(200, 232, 106, 0.28), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 90% 5%, rgba(47, 93, 74, 0.12), transparent 50%),
+        linear-gradient(180deg, #f4f7f4 0%, #e7eeea 45%, #f4f7f4 100%);
+    }
+
+    .hero-plane {
+      background-image:
+        linear-gradient(105deg, rgba(28, 36, 33, 0.72) 0%, rgba(28, 36, 33, 0.35) 45%, rgba(28, 36, 33, 0.15) 100%),
+        url("https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2400&q=80");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .nav-link {
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.2rem;
+      width: 100%;
+      height: 1.5px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link[aria-current="true"]::after {
+      transform: scaleX(1);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: #1c2421;
+      color: #c8e86a;
+    }
+
+    .project-card {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .project-card.is-hidden {
+      opacity: 0;
+      transform: scale(0.97);
+      pointer-events: none;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+
+    .timeline-rail {
+      transform-origin: top;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(1.5rem);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal,
+      .project-card,
+      .nav-link::after {
+        transition: none !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+      .animate-fade-up,
+      .animate-fade-in,
+      .animate-draw-line {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans text-ink antialiased">
+  <!-- Sticky navigation -->
+  <header class="sticky top-0 z-50 border-b border-ink/10 bg-sand/80 backdrop-blur-md">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 md:px-8" aria-label="Primary">
+      <a href="#top" class="font-display text-lg font-bold tracking-tight md:text-xl">Maya Chen</a>
+      <button
+        id="menu-toggle"
+        type="button"
+        class="inline-flex items-center justify-center rounded-md border border-ink/15 px-3 py-2 text-sm font-medium md:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        Menu
+      </button>
+      <ul id="desktop-nav" class="hidden items-center gap-8 text-sm font-medium md:flex">
+        <li><a class="nav-link" href="#work">Work</a></li>
+        <li><a class="nav-link" href="#experience">Experience</a></li>
+        <li><a class="nav-link" href="#about">About</a></li>
+        <li>
+          <a
+            href="#contact"
+            class="rounded-md bg-ink px-4 py-2 text-lime transition hover:bg-moss hover:text-sand"
+          >Contact</a>
+        </li>
+      </ul>
+    </nav>
+    <div id="mobile-menu" class="hidden border-t border-ink/10 px-5 pb-4 md:hidden" hidden>
+      <ul class="flex flex-col gap-3 pt-3 text-sm font-medium">
+        <li><a class="block py-1" href="#work">Work</a></li>
+        <li><a class="block py-1" href="#experience">Experience</a></li>
+        <li><a class="block py-1" href="#about">About</a></li>
+        <li><a class="block py-1 font-semibold text-moss" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero-plane relative min-h-[88vh] w-full text-sand" aria-labelledby="hero-heading">
+      <div class="mx-auto flex min-h-[88vh] max-w-6xl flex-col justify-end px-5 pb-16 pt-28 md:px-8 md:pb-20">
+        <p class="animate-fade-in font-display text-sm font-semibold uppercase tracking-[0.2em] text-lime md:text-base">
+          Maya Chen
+        </p>
+        <h1
+          id="hero-heading"
+          class="animate-fade-up mt-4 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl"
+          style="animation-delay: 0.12s"
+        >
+          Interfaces that feel quiet, clear, and ready to use.
+        </h1>
+        <p
+          class="animate-fade-up mt-5 max-w-xl text-base text-sand/85 md:text-lg"
+          style="animation-delay: 0.28s"
+        >
+          Product designer and frontend engineer based in Portland. I ship thoughtful web experiences for teams who care about craft.
+        </p>
+        <div class="animate-fade-up mt-8 flex flex-wrap gap-3" style="animation-delay: 0.4s">
+          <a
+            href="#work"
+            class="rounded-md bg-lime px-5 py-3 text-sm font-semibold text-ink transition hover:bg-sand"
+          >View selected work</a>
+          <a
+            href="#contact"
+            class="rounded-md border border-sand/40 px-5 py-3 text-sm font-semibold text-sand transition hover:border-sand hover:bg-sand/10"
+          >Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects with filter -->
+    <section id="work" class="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28" aria-labelledby="work-heading">
+      <div class="reveal flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-moss">Selected work</p>
+          <h2 id="work-heading" class="mt-2 font-display text-3xl font-bold tracking-tight md:text-4xl">
+            Projects by craft
+          </h2>
+          <p class="mt-3 max-w-lg text-ink/70">
+            Filter by the tools behind each build. Replace these placeholders with your own case studies.
+          </p>
+        </div>
+      </div>
+
+      <div
+        class="reveal mt-10 flex flex-wrap gap-2"
+        role="group"
+        aria-label="Filter projects by technology"
+        style="transition-delay: 0.1s"
+      >
+        <button type="button" class="filter-btn rounded-md border border-ink/15 bg-sand px-3.5 py-2 text-sm font-medium transition hover:border-ink/40" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn rounded-md border border-ink/15 bg-sand px-3.5 py-2 text-sm font-medium transition hover:border-ink/40" data-filter="React" aria-pressed="false">React</button>
+        <button type="button" class="filter-btn rounded-md border border-ink/15 bg-sand px-3.5 py-2 text-sm font-medium transition hover:border-ink/40" data-filter="TypeScript" aria-pressed="false">TypeScript</button>
+        <button type="button" class="filter-btn rounded-md border border-ink/15 bg-sand px-3.5 py-2 text-sm font-medium transition hover:border-ink/40" data-filter="Node" aria-pressed="false">Node</button>
+        <button type="button" class="filter-btn rounded-md border border-ink/15 bg-sand px-3.5 py-2 text-sm font-medium transition hover:border-ink/40" data-filter="Python" aria-pressed="false">Python</button>
+        <button type="button" class="filter-btn rounded-md border border-ink/15 bg-sand px-3.5 py-2 text-sm font-medium transition hover:border-ink/40" data-filter="Design" aria-pressed="false">Design</button>
+      </div>
+
+      <p id="filter-status" class="sr-only" aria-live="polite"></p>
+
+      <div id="project-grid" class="relative mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <article
+          class="project-card group reveal"
+          data-tech="React,TypeScript,Design"
+        >
+          <a href="#contact" class="block focus:outline-none focus-visible:ring-2 focus-visible:ring-moss">
+            <div class="overflow-hidden rounded-md">
+              <img
+                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80"
+                alt="Laptop showing analytics dashboard on a wooden desk"
+                class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="mt-4 font-display text-xl font-bold tracking-tight">Northwind Analytics</h3>
+            <p class="mt-2 text-sm text-ink/70">
+              A research-backed dashboard for ops teams — clarity over chrome, with live filters and export flows.
+            </p>
+            <ul class="mt-3 flex flex-wrap gap-2 text-xs font-medium text-moss">
+              <li>React</li>
+              <li>·</li>
+              <li>TypeScript</li>
+              <li>·</li>
+              <li>Design</li>
+            </ul>
+          </a>
+        </article>
+
+        <article
+          class="project-card group reveal"
+          data-tech="Node,TypeScript"
+          style="transition-delay: 0.08s"
+        >
+          <a href="#contact" class="block focus:outline-none focus-visible:ring-2 focus-visible:ring-moss">
+            <div class="overflow-hidden rounded-md">
+              <img
+                src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80"
+                alt="Code editor with syntax-highlighted source on a dark screen"
+                class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="mt-4 font-display text-xl font-bold tracking-tight">Harbor API Toolkit</h3>
+            <p class="mt-2 text-sm text-ink/70">
+              Internal developer portal for documenting endpoints, mocking responses, and shipping safer releases.
+            </p>
+            <ul class="mt-3 flex flex-wrap gap-2 text-xs font-medium text-moss">
+              <li>Node</li>
+              <li>·</li>
+              <li>TypeScript</li>
+            </ul>
+          </a>
+        </article>
+
+        <article
+          class="project-card group reveal"
+          data-tech="Python,Design"
+          style="transition-delay: 0.16s"
+        >
+          <a href="#contact" class="block focus:outline-none focus-visible:ring-2 focus-visible:ring-moss">
+            <div class="overflow-hidden rounded-md">
+              <img
+                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
+                alt="Colorful data visualization charts on a monitor"
+                class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="mt-4 font-display text-xl font-bold tracking-tight">Pulse Forecast</h3>
+            <p class="mt-2 text-sm text-ink/70">
+              Lightweight forecasting UI for retail planners — models in Python, presentation in plain language.
+            </p>
+            <ul class="mt-3 flex flex-wrap gap-2 text-xs font-medium text-moss">
+              <li>Python</li>
+              <li>·</li>
+              <li>Design</li>
+            </ul>
+          </a>
+        </article>
+
+        <article
+          class="project-card group reveal"
+          data-tech="React,Node"
+          style="transition-delay: 0.08s"
+        >
+          <a href="#contact" class="block focus:outline-none focus-visible:ring-2 focus-visible:ring-moss">
+            <div class="overflow-hidden rounded-md">
+              <img
+                src="https://images.unsplash.com/photo-1522071820081-009f9019c71c?auto=format&fit=crop&w=1200&q=80"
+                alt="Team collaborating around a table with laptops"
+                class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="mt-4 font-display text-xl font-bold tracking-tight">Studio Collab Board</h3>
+            <p class="mt-2 text-sm text-ink/70">
+              Real-time critique board for design teams — threaded comments, version pins, and async reviews.
+            </p>
+            <ul class="mt-3 flex flex-wrap gap-2 text-xs font-medium text-moss">
+              <li>React</li>
+              <li>·</li>
+              <li>Node</li>
+            </ul>
+          </a>
+        </article>
+
+        <article
+          class="project-card group reveal"
+          data-tech="Design,TypeScript"
+          style="transition-delay: 0.16s"
+        >
+          <a href="#contact" class="block focus:outline-none focus-visible:ring-2 focus-visible:ring-moss">
+            <div class="overflow-hidden rounded-md">
+              <img
+                src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1200&q=80"
+                alt="Design tools and color swatches arranged on a desk"
+                class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="mt-4 font-display text-xl font-bold tracking-tight">Atlas Design System</h3>
+            <p class="mt-2 text-sm text-ink/70">
+              Token-driven component library documented for engineers and designers sharing one source of truth.
+            </p>
+            <ul class="mt-3 flex flex-wrap gap-2 text-xs font-medium text-moss">
+              <li>Design</li>
+              <li>·</li>
+              <li>TypeScript</li>
+            </ul>
+          </a>
+        </article>
+
+        <article
+          class="project-card group reveal"
+          data-tech="Python,Node,React"
+          style="transition-delay: 0.24s"
+        >
+          <a href="#contact" class="block focus:outline-none focus-visible:ring-2 focus-visible:ring-moss">
+            <div class="overflow-hidden rounded-md">
+              <img
+                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80"
+                alt="Person working on a laptop in a bright cafe"
+                class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="mt-4 font-display text-xl font-bold tracking-tight">Field Notes CMS</h3>
+            <p class="mt-2 text-sm text-ink/70">
+              Content toolkit for field researchers — offline drafts, media sync, and a calm publishing queue.
+            </p>
+            <ul class="mt-3 flex flex-wrap gap-2 text-xs font-medium text-moss">
+              <li>Python</li>
+              <li>·</li>
+              <li>Node</li>
+              <li>·</li>
+              <li>React</li>
+            </ul>
+          </a>
+        </article>
+      </div>
+
+      <p id="empty-filter" class="mt-10 hidden text-center text-ink/60">
+        No projects match that filter. Try another stack or view all.
+      </p>
+    </section>
+
+    <!-- Experience / education timeline -->
+    <section id="experience" class="border-y border-ink/10 bg-mist/60" aria-labelledby="experience-heading">
+      <div class="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
+        <div class="reveal max-w-2xl">
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-moss">Path so far</p>
+          <h2 id="experience-heading" class="mt-2 font-display text-3xl font-bold tracking-tight md:text-4xl">
+            Experience &amp; education
+          </h2>
+          <p class="mt-3 text-ink/70">
+            A short timeline of roles and study. Swap in your dates, titles, and highlights.
+          </p>
+        </div>
+
+        <ol class="relative mt-14 space-y-0">
+          <div
+            class="timeline-rail absolute bottom-2 left-[0.55rem] top-2 w-px origin-top bg-ink/20 md:left-[0.7rem] animate-draw-line"
+            aria-hidden="true"
+          ></div>
+
+          <li class="reveal relative grid gap-2 pb-12 pl-10 md:grid-cols-[10rem_1fr] md:gap-8 md:pl-12">
+            <span class="absolute left-0 top-1.5 flex h-5 w-5 items-center justify-center rounded-full border-2 border-moss bg-sand md:h-6 md:w-6">
+              <span class="h-2 w-2 rounded-full bg-lime"></span>
+            </span>
+            <p class="text-sm font-semibold text-moss md:pt-0.5">2022 — Present</p>
+            <div>
+              <h3 class="font-display text-xl font-bold tracking-tight">Senior Product Designer — Lumen Labs</h3>
+              <p class="mt-2 text-ink/70">
+                Lead end-to-end design for B2B analytics products. Partner with engineering on a shared design system and ship quarterly experiments that raised activation by 18%.
+              </p>
+            </div>
+          </li>
+
+          <li class="reveal relative grid gap-2 pb-12 pl-10 md:grid-cols-[10rem_1fr] md:gap-8 md:pl-12" style="transition-delay: 0.08s">
+            <span class="absolute left-0 top-1.5 flex h-5 w-5 items-center justify-center rounded-full border-2 border-moss bg-sand md:h-6 md:w-6">
+              <span class="h-2 w-2 rounded-full bg-lime"></span>
+            </span>
+            <p class="text-sm font-semibold text-moss md:pt-0.5">2019 — 2022</p>
+            <div>
+              <h3 class="font-display text-xl font-bold tracking-tight">Frontend Engineer — Cascade Softworks</h3>
+              <p class="mt-2 text-ink/70">
+                Built customer-facing React apps and Node services. Introduced accessibility audits and reduced critical UI defects by half across two release cycles.
+              </p>
+            </div>
+          </li>
+
+          <li class="reveal relative grid gap-2 pb-12 pl-10 md:grid-cols-[10rem_1fr] md:gap-8 md:pl-12" style="transition-delay: 0.16s">
+            <span class="absolute left-0 top-1.5 flex h-5 w-5 items-center justify-center rounded-full border-2 border-moss bg-sand md:h-6 md:w-6">
+              <span class="h-2 w-2 rounded-full bg-lime"></span>
+            </span>
+            <p class="text-sm font-semibold text-moss md:pt-0.5">2017 — 2019</p>
+            <div>
+              <h3 class="font-display text-xl font-bold tracking-tight">UI Designer — Studio North</h3>
+              <p class="mt-2 text-ink/70">
+                Designed marketing sites and product flows for startups. Owned visual systems, motion guidelines, and handoff docs for distributed teams.
+              </p>
+            </div>
+          </li>
+
+          <li class="reveal relative grid gap-2 pl-10 md:grid-cols-[10rem_1fr] md:gap-8 md:pl-12" style="transition-delay: 0.24s">
+            <span class="absolute left-0 top-1.5 flex h-5 w-5 items-center justify-center rounded-full border-2 border-moss bg-sand md:h-6 md:w-6">
+              <span class="h-2 w-2 rounded-full bg-lime"></span>
+            </span>
+            <p class="text-sm font-semibold text-moss md:pt-0.5">2013 — 2017</p>
+            <div>
+              <h3 class="font-display text-xl font-bold tracking-tight">B.F.A. Interaction Design — Pacific Arts University</h3>
+              <p class="mt-2 text-ink/70">
+                Focused on human-computer interaction, typography, and prototyping. Capstone: a transit app for first-time riders in mid-size cities.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28" aria-labelledby="about-heading">
+      <div class="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+        <div class="reveal overflow-hidden rounded-md">
+          <img
+            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1200&q=80"
+            alt="Portrait placeholder of a professional smiling in a bright office"
+            class="aspect-[4/5] w-full object-cover"
+            loading="lazy"
+          />
+        </div>
+        <div class="reveal" style="transition-delay: 0.12s">
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-moss">About</p>
+          <h2 id="about-heading" class="mt-2 font-display text-3xl font-bold tracking-tight md:text-4xl">
+            Design that respects attention
+          </h2>
+          <p class="mt-4 text-ink/75 leading-relaxed">
+            I’m Maya — a product designer who still writes production CSS. I care about calm interfaces, honest motion, and systems that let teams move without losing the plot.
+          </p>
+          <p class="mt-4 text-ink/75 leading-relaxed">
+            Outside of work you’ll find me sketching trail maps, roasting coffee a little too carefully, and collecting type specimens from thrift-store paperbacks.
+          </p>
+          <dl class="mt-8 grid grid-cols-2 gap-6 text-sm">
+            <div>
+              <dt class="font-semibold text-ink">Based in</dt>
+              <dd class="mt-1 text-ink/70">Portland, OR</dd>
+            </div>
+            <div>
+              <dt class="font-semibold text-ink">Open to</dt>
+              <dd class="mt-1 text-ink/70">Contract &amp; full-time</dd>
+            </div>
+            <div>
+              <dt class="font-semibold text-ink">Focus</dt>
+              <dd class="mt-1 text-ink/70">Product UI · Design systems</dd>
+            </div>
+            <div>
+              <dt class="font-semibold text-ink">Currently</dt>
+              <dd class="mt-1 text-ink/70">Building Atlas DS</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="border-t border-ink/10 bg-ink text-sand" aria-labelledby="contact-heading">
+      <div class="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">
+        <div class="reveal max-w-2xl">
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-lime">Contact</p>
+          <h2 id="contact-heading" class="mt-2 font-display text-3xl font-bold tracking-tight md:text-5xl">
+            Let’s build something measured and memorable.
+          </h2>
+          <p class="mt-4 text-sand/75">
+            Placeholder inbox — swap this for your real email or calendar link when you’re ready.
+          </p>
+          <a
+            href="mailto:hello@mayachen.example"
+            class="mt-8 inline-flex rounded-md bg-lime px-5 py-3 text-sm font-semibold text-ink transition hover:bg-sand"
+          >hello@mayachen.example</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-sand/10 bg-ink text-sand/70">
+    <div class="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 md:flex-row md:items-center md:justify-between md:px-8">
+      <div>
+        <p class="font-display text-lg font-bold text-sand">Maya Chen</p>
+        <p class="mt-1 text-sm">Product design &amp; frontend engineering · Portland</p>
+      </div>
+      <ul class="flex flex-wrap gap-6 text-sm">
+        <li><a class="transition hover:text-lime" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a class="transition hover:text-lime" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a class="transition hover:text-lime" href="https://dribbble.com/" target="_blank" rel="noopener noreferrer">Dribbble</a></li>
+        <li><a class="transition hover:text-lime" href="#top">Back to top</a></li>
+      </ul>
+      <p class="text-xs md:text-right">
+        © <span id="year"></span> Maya Chen. Built with HTML &amp; Tailwind CDN for GitHub Pages.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      // Mobile menu
+      const toggle = document.getElementById("menu-toggle");
+      const mobileMenu = document.getElementById("mobile-menu");
+      if (toggle && mobileMenu) {
+        toggle.addEventListener("click", () => {
+          const open = mobileMenu.classList.toggle("hidden") === false;
+          mobileMenu.hidden = !open;
+          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        mobileMenu.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            mobileMenu.classList.add("hidden");
+            mobileMenu.hidden = true;
+            toggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      // Project filter
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const projects = document.querySelectorAll(".project-card");
+      const emptyState = document.getElementById("empty-filter");
+      const status = document.getElementById("filter-status");
+
+      function applyFilter(tech) {
+        let visible = 0;
+        projects.forEach((card) => {
+          const tags = (card.getAttribute("data-tech") || "")
+            .split(",")
+            .map((t) => t.trim());
+          const show = tech === "all" || tags.includes(tech);
+          card.classList.toggle("is-hidden", !show);
+          if (show) visible += 1;
+        });
+        if (emptyState) emptyState.classList.toggle("hidden", visible > 0);
+        if (status) {
+          status.textContent =
+            tech === "all"
+              ? `Showing all ${visible} projects`
+              : `Showing ${visible} project${visible === 1 ? "" : "s"} tagged ${tech}`;
+        }
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tech = btn.getAttribute("data-filter") || "all";
+          filterButtons.forEach((b) => b.setAttribute("aria-pressed", "false"));
+          btn.setAttribute("aria-pressed", "true");
+          applyFilter(tech);
+        });
+      });
+
+      // Scroll reveal
+      const revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+        );
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      }
+
+      // Active nav highlight
+      const sections = ["work", "experience", "about", "contact"]
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+      const navLinks = document.querySelectorAll('#desktop-nav a.nav-link');
+
+      function syncNav() {
+        const y = window.scrollY + 120;
+        let current = null;
+        sections.forEach((sec) => {
+          if (sec.offsetTop <= y) current = sec.id;
+        });
+        navLinks.forEach((link) => {
+          const href = link.getAttribute("href") || "";
+          const match = current && href === `#${current}`;
+          if (match) link.setAttribute("aria-current", "true");
+          else link.removeAttribute("aria-current");
+        });
+      }
+      window.addEventListener("scroll", syncNav, { passive: true });
+      syncNav();
+    })();
+  </script>
+</body>
+</html>
