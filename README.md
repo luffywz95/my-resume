@@ -34,5 +34,6 @@ Because Tailwind loads from the CDN and scripts are inline, you do not need Acti
 - Contact email: `sam.leungwz@gmail.com`
 - LinkedIn: [waichi-leung-68b8ab276](https://www.linkedin.com/in/waichi-leung-68b8ab276)
 - Phone number is intentionally omitted.
-- Swap remaining Unsplash URLs for your own photos.
+- Portrait: `images/sam-leung.jpg`
+- Swap remaining Unsplash URLs for your own project photos.
 - Adjust project cards and `data-tech` filter tags as needed.
