@@ -31,6 +31,8 @@ Because Tailwind loads from the CDN and scripts are inline, you do not need Acti
 
 ## Customize
 
-- Update contact email and social links in `index.html`.
-- Swap Unsplash URLs for your own photos.
+- Contact email: `sam.leungwz@gmail.com`
+- LinkedIn: [waichi-leung-68b8ab276](https://www.linkedin.com/in/waichi-leung-68b8ab276)
+- Phone number is intentionally omitted.
+- Swap remaining Unsplash URLs for your own photos.
 - Adjust project cards and `data-tech` filter tags as needed.
