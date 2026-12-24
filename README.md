@@ -11,6 +11,18 @@ A static personal portfolio page for **Sam Leung**, built with plain HTML and [T
 - Project grid with interactive **tech-stack filter**
 - Contact section and clean footer
 
+## File layout
+
+```text
+index.html              page structure and resume content
+css/site.css            custom styles
+js/tailwind-config.js   Tailwind theme
+js/nav.js               sticky nav and mobile menu
+js/projects.js          project filter
+js/motion.js            scroll reveal, skill bars, footer year
+images/                 portrait and other photos
+```
+
 ## Run locally
 
 Open `index.html` in a browser, or serve the folder:
@@ -27,7 +39,7 @@ Then visit `http://127.0.0.1:8765`.
 2. In the repo settings, enable **Pages** and set the source to `main` from `/` (root).
 3. After a minute or two, the site is live at `https://luffywz95.github.io/my-resume/`.
 
-Because Tailwind loads from the CDN and scripts are inline, you do not need Actions, npm, or a compile step.
+Because Tailwind loads from the CDN and the site uses plain HTML, CSS, and JS files, you do not need Actions, npm, or a compile step.
 
 ## Customize
 

@@ -1,0 +1,112 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(200, 232, 106, 0.28), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 90% 5%, rgba(47, 93, 74, 0.12), transparent 50%),
+    linear-gradient(180deg, #f4f7f4 0%, #e7eeea 45%, #f4f7f4 100%);
+}
+
+.hero-plane {
+  background-image:
+    linear-gradient(105deg, rgba(28, 36, 33, 0.72) 0%, rgba(28, 36, 33, 0.35) 45%, rgba(28, 36, 33, 0.15) 100%),
+    url("https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2400&q=80");
+  background-size: cover;
+  background-position: center;
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.2rem;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.nav-link:hover::after,
+.nav-link[aria-current="true"]::after {
+  transform: scaleX(1);
+}
+
+.filter-btn[aria-pressed="true"] {
+  background: #1c2421;
+  color: #c8e86a;
+}
+
+.project-card {
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.project-card.is-hidden {
+  opacity: 0;
+  transform: scale(0.97);
+  pointer-events: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.timeline-rail {
+  transform-origin: top;
+}
+
+.skill-fill {
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.skill-fill.is-visible {
+  animation: fillBar 1s ease-out both;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes fillBar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal,
+  .project-card,
+  .nav-link::after,
+  .skill-fill {
+    transition: none !important;
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .skill-fill {
+    transform: scaleX(1);
+  }
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-draw-line {
+    animation: none !important;
+  }
+}
